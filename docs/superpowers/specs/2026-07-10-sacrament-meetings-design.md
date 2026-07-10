@@ -13,9 +13,14 @@ Tailwind styling, and API routes — per the W02 assignment spec.
 
 ## Project location and toolchain
 
-- New standalone git repo: `E:\Users\nick_\Documents\Cursos\sacrament-meetings`
-  (sibling to `wdd430`, same convention as `wdd430-portfolio` from W01 — not
-  nested inside the `wdd430` notes repo).
+- New standalone git repo: `E:\dev\10-byu-cursos\sacrament-meetings`, matching
+  Nick's established convention for BYU course repos (`cse210-csharp`,
+  `cse340-node`, `cse341-web-services`, `priceright` all live under
+  `E:\dev\10-byu-cursos\`). Not nested inside the `wdd430` notes repo.
+  (Note: `wdd430` itself and `wdd430-portfolio` currently live under
+  `E:\Users\nick_\Documents\Cursos\` instead — inconsistent with this
+  convention, but left alone for now; fixing that is a separate cleanup,
+  out of scope for this assignment.)
 - `npx` / `npm exec` are broken on this machine (`npm error Class extends value
   undefined is not a constructor or null`, confirmed 2026-07-10). Use `yarn` for
   everything: `yarn create next-app`, `yarn dev`, `yarn lint`, `yarn build`.
