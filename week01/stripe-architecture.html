@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stripe — Full-Stack Architecture</title>
+    <style>
+      body {
+        font-family: "Segoe UI", system-ui, sans-serif;
+        background: #f6f9fc;
+        color: #1a1f36;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 32px 16px;
+        margin: 0;
+      }
+      h1 { color: #635bff; margin-bottom: 4px; } /* Stripe purple */
+      .subtitle { color: #697386; margin-top: 0; margin-bottom: 28px; }
+
+      .layer {
+        width: 460px;
+        border-radius: 12px;
+        padding: 18px 22px;
+        color: #fff;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+      }
+      .layer h2 { margin: 0 0 6px; font-size: 1.1rem; letter-spacing: .5px; }
+      .layer p { margin: 0; font-size: .95rem; line-height: 1.5; opacity: .95; }
+
+      .frontend { background: #635bff; }  /* purple  */
+      .backend  { background: #0a2540; }  /* navy    */
+      .data     { background: #00875a; }  /* green   */
+
+      /* Arrows with the data that flows between layers */
+      .arrow {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        color: #697386;
+        font-size: .82rem;
+        padding: 8px 0;
+        font-weight: 600;
+      }
+      .arrow span::before { content: "↓ "; color: #635bff; }
+      .arrow span:last-child::before { content: "↑ "; color: #00875a; }
+    </style>
+  </head>
+  <body>
+    <h1>Stripe</h1>
+    <p class="subtitle">Full-Stack Architecture — data flows across three layers</p>
+
+    <div class="layer frontend">
+      <h2>FRONTEND (Client)</h2>
+      <p>React · TypeScript · Stripe.js · Stripe Elements (embeddable payment UI)</p>
+    </div>
+
+    <div class="arrow">
+      <span>HTTPS request (REST API)</span>
+      <span>JSON response</span>
+    </div>
+
+    <div class="layer backend">
+      <h2>BACKEND (Server)</h2>
+      <p>Ruby monolith + Sorbet (type checker) · Go / Java / Scala services · REST API · gRPC (internal)</p>
+    </div>
+
+    <div class="arrow">
+      <span>query / write</span>
+      <span>stored data</span>
+    </div>
+
+    <div class="layer data">
+      <h2>DATA LAYER</h2>
+      <p>MongoDB (primary datastore) · Redis (cache) · Apache Kafka (event streaming)</p>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>React Core Concepts</title>
+  </head>
+  <body>
+    <h1>React Core Concepts: Components, Props, State</h1>
+
+    <!-- Single container. React will render our whole app inside it. -->
+    <div id="app"></div>
+
+    <!-- React + ReactDOM + Babel from the CDN (same as dom.html). -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/jsx">
+      /*
+        A COMPONENT is a function that returns JSX (its name is Capitalized).
+        PROPS are read-only data passed from a parent into a component, so the
+        same component can be reused with different data. STATE is data that
+        changes over time; when we call the setter (setCount), React RE-RENDERS
+        the component and updates only what changed in the DOM for us.
+      */
+
+      // COMPONENT + PROPS: reusable greeting. `name` comes in as a prop.
+      function Greeting(props) {
+        return <h2>Welcome aboard, {props.name}!</h2>;
+      }
+
+      // COMPONENT + STATE: a counter that changes over time.
+      function Counter() {
+        // count = current value, setCount = function to change it, 0 = initial value.
+        const [count, setCount] = React.useState(0);
+        return (
+          <div>
+            <p>Count: {count}</p>
+            {/* On click we ask React to update state; React re-renders. */}
+            <button onClick={() => setCount(count + 1)}>Increment</button>
+          </div>
+        );
+      }
+
+      // A PARENT component that composes the children above.
+      function App() {
+        return (
+          <>
+            <Greeting name="Nick" />
+            <Greeting name="Team 15" />
+            <Counter />
+          </>
+        );
+      }
+
+      // Bootstrap: hand React the #app container and render our tree once.
+      const root = ReactDOM.createRoot(document.getElementById("app"));
+      root.render(<App />);
+    </script>
+  </body>
+</html>

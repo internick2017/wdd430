@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Direct DOM vs React</title>
+  </head>
+  <body>
+    <h1>Direct DOM vs React</h1>
+
+    <!-- Headings live OUTSIDE the containers. Each <article> is an empty
+         "injection target" that will be filled by a different technique. -->
+    <h2>Direct DOM Manipulation (imperative)</h2>
+    <article id="direct-news"></article>
+
+    <h2>React (declarative)</h2>
+    <article id="react-news"></article>
+
+    <!-- ============================================================
+         SECTION 1 — Direct DOM manipulation (imperative)
+         We tell the browser, step by step, HOW to build the UI.
+         ============================================================ -->
+    <script>
+      // 1. Find the container element by its id.
+      const directArticle = document.getElementById("direct-news");
+      // 2. Create a new <p> element in memory.
+      const paragraph = document.createElement("p");
+      // 3. Set its text content.
+      paragraph.textContent = "This paragraph was added with direct DOM manipulation.";
+      // 4. Append it into the container so it shows on the page.
+      directArticle.appendChild(paragraph);
+    </script>
+
+    <!-- ============================================================
+         SECTION 2 — React (declarative)
+         We describe WHAT we want; React updates the DOM for us.
+         React needs 3 libraries loaded from a CDN (unpkg):
+           - react          : the core library (components, state, etc.)
+           - react-dom      : connects React to the browser DOM
+           - babel          : lets us write JSX directly in the browser
+         ============================================================ -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- type="text/jsx" tells Babel to transpile this block before running it. -->
+    <script type="text/jsx">
+      // A component is just a function that returns JSX.
+      function ReactNews() {
+        return <p>This paragraph was rendered by React using JSX.</p>;
+      }
+
+      // Point a React root at the (empty) #react-news container...
+      const root = ReactDOM.createRoot(document.getElementById("react-news"));
+      // ...and render our component into it. React now owns this container.
+      root.render(<ReactNews />);
+    </script>
+  </body>
+</html>
