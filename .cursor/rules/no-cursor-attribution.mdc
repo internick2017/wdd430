@@ -1,0 +1,13 @@
+---
+description: Never attribute commits/PRs/code to Cursor (university coursework)
+alwaysApply: true
+---
+
+# No Cursor attribution (inviolable)
+
+For BYU / university coursework this is **non-negotiable**:
+
+- Never add `Co-authored-by: Cursor`, `cursoragent@cursor.com`, `Made-with: Cursor`, or any Cursor attribution to commits or PRs.
+- Never credit Cursor in code comments, README, or Canvas submissions.
+- Commit author must be the student only.
+- If attribution was auto-injected, strip it before push.

@@ -2,3 +2,6 @@
 .next/
 .env*.local
 .DS_Store
+
+# Temporary junction into the priceright team repo (E:\dev\10-byu-cursos\priceright) — not part of this repo
+_priceright/
